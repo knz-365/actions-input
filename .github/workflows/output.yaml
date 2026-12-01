@@ -44,6 +44,7 @@ jobs:
                   echo "number=$NUMBER" >> $GITHUB_OUTPUT
                   echo "environment=$ENVIRONMENT" >> $GITHUB_OUTPUT
             - name: "Exibindo outputs"
+              needs: exemplo
               run: |
                   echo "Versão Projeto: ${{ steps.exemplo.outputs.versao }}"
                   echo "Deploy Projeto: ${{ steps.exemplo.outputs.deploy }}"
