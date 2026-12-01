@@ -3,30 +3,30 @@ run-name: Executado por {{ github.actor }}
 on:
     workflow_dispatch:
         inputs:
-        versao:
-            description: "Versão do projeto"
-            required: true
-            default: "1.0.0"
-            type: string
-        deploy:
-            description: "Deploy do projeto"
-            required: true
-            default: false
-            type: boolean
-        number:
-            description: "Número de execuções"
-            required: true
-            default: 1
-            type: number
-        environment:
-            description: "Ambiente de execução"
-            required: true
-            default: "dev"
-            type: choice
-            options:
-                - dev
-                - hom
-                - prod
+            versao:
+                description: "Versão do projeto"
+                required: true
+                default: "1.0.0"
+                type: string
+            deploy:
+                description: "Deploy do projeto"
+                required: true
+                default: false
+                type: boolean
+            number:
+                description: "Número de execuções"
+                required: true
+                default: 1
+                type: number
+            environment:
+                description: "Ambiente de execução"
+                required: true
+                default: "dev"
+                type: choice
+                options:
+                    - dev
+                    - hom
+                    - prod
 jobs:
     outputs:
         runs-on: ubuntu-latest
