@@ -32,7 +32,6 @@ on:
           - hom
           - prod
 jobs:
-  name: Exibindo inputs
   build:
     runs-on: ubuntu-latest
     steps:
