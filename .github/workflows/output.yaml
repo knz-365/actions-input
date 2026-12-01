@@ -34,10 +34,10 @@ jobs:
             - name: "Exibindo outputs"
               id: exemplo
               run: |
-                  VERSAO= "${{ inputs.versao }}"
-                  DEPLOY= "${{ inputs.deploy }}"
-                  NUMBER= "${{ inputs.number }}"
-                  ENVIRONMENT= "${{ inputs.environment }}"
+                  VERSAO="${{ inputs.versao }}"
+                  DEPLOY="${{ inputs.deploy }}"
+                  NUMBER="${{ inputs.number }}"
+                  ENVIRONMENT="${{ inputs.environment }}"
 
                   echo "versao=$VERSAO" >> $GITHUB_OUTPUT
                   echo "deploy=$DEPLOY" >> $GITHUB_OUTPUT
