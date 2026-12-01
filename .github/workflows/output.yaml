@@ -32,14 +32,20 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: "Exibindo outputs"
+              id: exemplo
               run: |
-                  echo "Versão do projeto: ${{ inputs.versao }}"
-                  echo "Deploy do projeto: ${{ inputs.deploy }}"
-                  echo "Número de execuções: ${{ inputs.number }}"
-                  echo "Ambiente de execução: ${{ inputs.environment }}"
+                  VERSAO= "${{ inputs.versao }}"
+                  DEPLOY= "${{ inputs.deploy }}"
+                  NUMBER= "${{ inputs.number }}"
+                  ENVIRONMENT= "${{ inputs.environment }}"
+
+                  echo "versao=$VERSAO" >> $GITHUB_OUTPUT
+                  echo "deploy=$DEPLOY" >> $GITHUB_OUTPUT
+                  echo "number=$NUMBER" >> $GITHUB_OUTPUT
+                  echo "environment=$ENVIRONMENT" >> $GITHUB_OUTPUT
             - name: "Exibindo outputs"
               run: |
-                  echo "Versão Projeto: ${{ steps.outputs.outputs.versao }}"
-                  echo "Deploy Projeto: ${{ steps.outputs.outputs.deploy }}"
-                  echo "Número Execuções: ${{ steps.outputs.outputs.number }}"
-                  echo "Ambiente Execução: ${{ steps.outputs.outputs.environment }}"
+                  echo "Versão Projeto: ${{ steps.exemplo.outputs.versao }}"
+                  echo "Deploy Projeto: ${{ steps.exemplo.outputs.deploy }}"
+                  echo "Número Execuções: ${{ steps.exemplo.outputs.number }}"
+                  echo "Ambiente Execução: ${{ steps.exemplo.outputs.environment }}"
