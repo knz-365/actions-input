@@ -1,0 +1,45 @@
+name: outputs
+run-name: Executado por {{ github.actor }}
+on:
+    workflow_dispatch:
+        inputs:
+        versao:
+            description: "Versão do projeto"
+            required: true
+            default: "1.0.0"
+            type: string
+        deploy:
+            description: "Deploy do projeto"
+            required: true
+            default: false
+            type: boolean
+        number:
+            description: "Número de execuções"
+            required: true
+            default: 1
+            type: number
+        environment:
+            description: "Ambiente de execução"
+            required: true
+            default: "dev"
+            type: choice
+            options:
+                - dev
+                - hom
+                - prod
+jobs:
+    outputs:
+        runs-on: ubuntu-latest
+        steps:
+            - name: "Exibindo outputs"
+              run: |
+                  echo "Versão do projeto: ${{ inputs.versao }}"
+                  echo "Deploy do projeto: ${{ inputs.deploy }}"
+                  echo "Número de execuções: ${{ inputs.number }}"
+                  echo "Ambiente de execução: ${{ inputs.environment }}"
+            - name: "Exibindo outputs"
+              run: |
+                  echo "Versão Projeto: ${{ steps.outputs.outputs.versao }}"
+                  echo "Deploy Projeto: ${{ steps.outputs.outputs.deploy }}"
+                  echo "Número Execuções: ${{ steps.outputs.outputs.number }}"
+                  echo "Ambiente Execução: ${{ steps.outputs.outputs.environment }}"
