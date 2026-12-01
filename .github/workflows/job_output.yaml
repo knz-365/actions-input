@@ -3,13 +3,13 @@ on:
   workflow_dispatch:
 jobs:
   Output-Job:
-  runs-on: ubuntu-latest
-  outputs:
-    versao: "1.0.5"
-  steps:
-    - name: "Exibindo output"
-      run: |
-        echo "{{ inputs.versao }}"
+    runs-on: ubuntu-latest
+    outputs:
+      versao: "1.0.5"
+    steps:
+      - name: "Exibindo output"
+        run: |
+          echo "{{ inputs.versao }}"
   Use-Output-Job:
     needs: Output-Job
     runs-on: ubuntu-latest
