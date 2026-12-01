@@ -1,0 +1,47 @@
+# This is a basic workflow to help you get started with Actions
+
+name: Inputs
+run-name: Executado por {{ github.actor }}
+
+# Controls when the workflow will run
+on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Versão do projeto"
+        required: true
+        default: "1.0.0"
+        type: string
+      deploy:
+        description: "Deploy do projeto"
+        required: true
+        default: false
+        type: boolean
+      number:
+        description: "Número de execuções"
+        required: true
+        default: 1
+        type: number
+      environment:
+        description: "Ambiente de execução"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - hom
+          - prod
+jobs:
+  name: Exibindo inputs
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exibindo inputs
+        run: |
+          echo "Versão do projeto: ${{ inputs.versao }}"
+          echo "Deploy do projeto: ${{ inputs.deploy }}"
+          echo "Número de execuções: ${{ inputs.number }}"
+          echo "Ambiente de execução: ${{ inputs.environment }}"
+      - name: Contexto Inputs
+        run: |
+          echo "Contexto Inputs: ${{ toJson(inputs) }}"
